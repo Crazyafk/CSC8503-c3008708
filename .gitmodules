@@ -1,6 +1,6 @@
 [submodule "NCLCoreClasses"]
 	path = NCLCoreClasses
-	url = https://github.com/RichDavisonNCL/NCLCoreClasses
+	url = https://github.com/Crazyafk/NCLCoreClasses
 [submodule "CSC8503CoreClasses"]
 	path = CSC8503CoreClasses
 	url = https://github.com/RichDavisonNCL/CSC8503CoreClasses
