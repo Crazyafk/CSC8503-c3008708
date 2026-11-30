@@ -390,7 +390,7 @@ GameObject* TutorialGame::AddCubeToWorld(const Vector3& position, Vector3 dimens
 GameObject* TutorialGame::AddPlayerToWorld(const Vector3& position) {
 	float meshSize = 2.5f;
 	float inverseMass = 0.5f;
-	Vector3 meshOffset = { 0, -2.5, 0 };
+	Vector3 meshOffset = { 0, 0, -1.5 }; //for some reason the z offset seems to affect up/down
 
 	GameObject* character = new GameObject("Player");
 
@@ -412,8 +412,6 @@ GameObject* TutorialGame::AddPlayerToWorld(const Vector3& position) {
 	character->GetPhysicsObject()->InitSphereInertia();
 
 	world.AddGameObject(character);
-
-	AddCubeToWorld(position, Vector3(0.3f, 0.9f, 0.3f) * meshSize, inverseMass);
 
 	return character;
 }
@@ -437,6 +435,8 @@ GameObject* TutorialGame::AddPlayerVehicleToWorld(const Vector3& position) {
 
 	player->GetPhysicsObject()->SetInverseMass(inverseMass);
 	player->GetPhysicsObject()->InitSphereInertia();
+
+	//AddSphereToWorld(position, 1.0f, inverseMass);
 
 	world.AddGameObject(player);
 
@@ -474,10 +474,12 @@ GameObject* TutorialGame::AddEnemyToWorld(const Vector3& position) {
 GameObject* TutorialGame::AddEnemyVehicleToWorld(const Vector3& position) {
 	float meshSize = 0.025f;
 	float inverseMass = 0.5f;
+	Vector3 boundingSize = Vector3(2, 1.35f, 4);
+	Vector3 meshOffset = Vector3(0, 0, -0.65f); //for some reason the z offset seems to affect up/down
 
 	GameObject* character = new GameObject("Enemy Vehicle");
 
-	AABBVolume* volume = new AABBVolume(Vector3(0.3f, 0.9f, 0.3f) * meshSize);
+	AABBVolume* volume = new AABBVolume(boundingSize);
 	character->SetBoundingVolume(volume);
 
 	character->GetTransform()
@@ -485,6 +487,7 @@ GameObject* TutorialGame::AddEnemyVehicleToWorld(const Vector3& position) {
 		.SetPosition(position);
 
 	character->SetRenderObject(new GLTFRenderObject(character->GetTransform(), enemyVehicle));
+	character->GetRenderObject()->SetDrawOffset(meshOffset);
 
 	character->SetPhysicsObject(new PhysicsObject(character->GetTransform(), character->GetBoundingVolume()));
 
