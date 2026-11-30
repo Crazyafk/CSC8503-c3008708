@@ -19,7 +19,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	  physics(inPhysics),
 	  controller(gameController)
 {
-	forceMagnitude	= 10.0f;
+	forceMagnitude	= 1000.0f;
 	useGravity		= false;
 	inSelectionMode = false;
 
@@ -257,7 +257,9 @@ void TutorialGame::LockedObjectMovement() {
 void TutorialGame::DebugObjectMovement() {
 //If we've selected an object, we can manipulate it with some key presses
 	if (inSelectionMode && selectionObject) {
-		//Twist the selected object!
+		
+		//------------TORQUE-------------
+
 		if (Window::GetKeyboard()->KeyDown(KeyCodes::LEFT)) {
 			selectionObject->GetPhysicsObject()->AddTorque(Vector3(-10, 0, 0));
 		}
@@ -278,16 +280,30 @@ void TutorialGame::DebugObjectMovement() {
 			selectionObject->GetPhysicsObject()->AddTorque(Vector3(10, 0, 0));
 		}
 
-		if (Window::GetKeyboard()->KeyDown(KeyCodes::UP)) {
+		//----------FORCE-----------
+
+		if (Window::GetKeyboard()->KeyDown(KeyCodes::S)) {
 			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, 0, -10));
 		}
 
-		if (Window::GetKeyboard()->KeyDown(KeyCodes::DOWN)) {
+		if (Window::GetKeyboard()->KeyDown(KeyCodes::W)) {
 			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, 0, 10));
 		}
 
-		if (Window::GetKeyboard()->KeyDown(KeyCodes::NUM5)) {
+		if (Window::GetKeyboard()->KeyDown(KeyCodes::SHIFT)) {
 			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, -10, 0));
+		}
+
+		if (Window::GetKeyboard()->KeyDown(KeyCodes::SPACE)) {
+			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, 10, 0));
+		}
+
+		if (Window::GetKeyboard()->KeyDown(KeyCodes::A)) {
+			selectionObject->GetPhysicsObject()->AddForce(Vector3(10, 0, 0));
+		}
+
+		if (Window::GetKeyboard()->KeyDown(KeyCodes::D)) {
+			selectionObject->GetPhysicsObject()->AddForce(Vector3(-10, 0, 0));
 		}
 	}
 }
@@ -633,7 +649,6 @@ bool TutorialGame::SelectObject() {
 			RayCollision closestCollision;
 			if (world.Raycast(ray, closestCollision, true)) {
 				selectionObject = (GameObject*)closestCollision.node;
-				std::cout << selectionObject->GetName();
 				selectionObject->GetRenderObject()->SetColour(Vector4(0, 1, 0, 1));
 				return true;
 			}
@@ -667,7 +682,7 @@ line - after the third, they'll be able to twist under torque aswell.
 
 void TutorialGame::MoveSelectedObject() {
 	Debug::Print("Click Force:" + std::to_string(forceMagnitude), Vector2(5, 90));
-	forceMagnitude += Window::GetMouse()->GetWheelMovement() * 100.0f;
+	forceMagnitude += Window::GetMouse()->GetWheelMovement() * 1000.0f;
 
 	if (!selectionObject) {
 		return;//we haven't selected anything!
@@ -679,6 +694,7 @@ void TutorialGame::MoveSelectedObject() {
 		RayCollision closestCollision;
 		if (world.Raycast(ray, closestCollision, true)) {
 			if (closestCollision.node == selectionObject) {
+				std::cout << "applied click force to object!\n";
 				selectionObject->GetPhysicsObject()->AddForceAtPosition(ray.GetDirection() * forceMagnitude, closestCollision.collidedAt);
 			}
 		}
