@@ -140,6 +140,9 @@ void TutorialGame::UpdateGame(float dt) {
 
 		rayPos = selectionObject->GetTransform().GetPosition();
 
+		Ray forwards = selectionObject->GetTransform().ForwardsRay();
+		Debug::DrawRay(forwards, 10.0f, Vector4(1, 0, 1, 1));
+
 		Ray r = Ray(rayPos, rayDir);
 
 		if (world.Raycast(r, closestCollision, true, selectionObject)) {
