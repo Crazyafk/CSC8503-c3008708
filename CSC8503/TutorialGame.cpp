@@ -419,9 +419,12 @@ GameObject* TutorialGame::AddPlayerToWorld(const Vector3& position) {
 GameObject* TutorialGame::AddPlayerVehicleToWorld(const Vector3& position) {
 	float meshSize = 2.0f;
 	float inverseMass = 0.5f;
+	Vector3 boundingSize = Vector3(2, 2.2, 4);
+	Vector3 meshOffset = Vector3(0, 0, 1.6); //for some reason the z offset seems to affect up/down
+	//this particular mesh needs a reversed z offset ???
 
 	GameObject* player = new GameObject("Player Vehicle");
-	SphereVolume* volume = new SphereVolume(1.0f);
+	AABBVolume* volume = new AABBVolume(boundingSize);
 
 	player->SetBoundingVolume(volume);
 
@@ -430,13 +433,12 @@ GameObject* TutorialGame::AddPlayerVehicleToWorld(const Vector3& position) {
 		.SetPosition(position);
 
 	player->SetRenderObject(new GLTFRenderObject(player->GetTransform(), playerVehicle));
+	player->GetRenderObject()->SetDrawOffset(meshOffset);
 
 	player->SetPhysicsObject(new PhysicsObject(player->GetTransform(), player->GetBoundingVolume()));
 
 	player->GetPhysicsObject()->SetInverseMass(inverseMass);
 	player->GetPhysicsObject()->InitSphereInertia();
-
-	//AddSphereToWorld(position, 1.0f, inverseMass);
 
 	world.AddGameObject(player);
 
@@ -446,9 +448,11 @@ GameObject* TutorialGame::AddPlayerVehicleToWorld(const Vector3& position) {
 GameObject* TutorialGame::AddEnemyToWorld(const Vector3& position) {
 	float meshSize = 2.0f;
 	float inverseMass = 0.5f;
+	float boundingRadius = 2.0f;
+	Vector3 meshOffset = Vector3(0, -1, 0);
 
 	GameObject* character = new GameObject("Enemy");
-	SphereVolume* volume = new SphereVolume(1.0f);
+	SphereVolume* volume = new SphereVolume(boundingRadius);
 
 	character->SetBoundingVolume(volume);
 
@@ -457,6 +461,7 @@ GameObject* TutorialGame::AddEnemyToWorld(const Vector3& position) {
 		.SetPosition(position);
 
 	character->SetRenderObject(new RenderObject(character->GetTransform(), enemyMesh, enemyMaterial));
+	character->GetRenderObject()->SetDrawOffset(meshOffset);
 
 	character->SetPhysicsObject(new PhysicsObject(character->GetTransform(), character->GetBoundingVolume()));
 
