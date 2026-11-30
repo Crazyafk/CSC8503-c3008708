@@ -432,7 +432,7 @@ GameObject* TutorialGame::AddPlayerToWorld(const Vector3& position) {
 	character->GetRenderObject()->SetAnimation(*playerChar.animations[0]);
 
 	character->GetPhysicsObject()->SetInverseMass(inverseMass);
-	character->GetPhysicsObject()->InitSphereInertia();
+	character->GetPhysicsObject()->InitCubeInertia();
 
 	world.AddGameObject(character);
 
@@ -461,7 +461,7 @@ GameObject* TutorialGame::AddPlayerVehicleToWorld(const Vector3& position) {
 	player->SetPhysicsObject(new PhysicsObject(player->GetTransform(), player->GetBoundingVolume()));
 
 	player->GetPhysicsObject()->SetInverseMass(inverseMass);
-	player->GetPhysicsObject()->InitSphereInertia();
+	player->GetPhysicsObject()->InitCubeInertia();
 
 	world.AddGameObject(player);
 
@@ -520,7 +520,7 @@ GameObject* TutorialGame::AddEnemyVehicleToWorld(const Vector3& position) {
 	character->SetPhysicsObject(new PhysicsObject(character->GetTransform(), character->GetBoundingVolume()));
 
 	character->GetPhysicsObject()->SetInverseMass(inverseMass);
-	character->GetPhysicsObject()->InitSphereInertia();
+	character->GetPhysicsObject()->InitCubeInertia();
 
 	world.AddGameObject(character);
 
