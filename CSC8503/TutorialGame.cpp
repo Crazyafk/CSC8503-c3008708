@@ -256,54 +256,61 @@ void TutorialGame::LockedObjectMovement() {
 
 void TutorialGame::DebugObjectMovement() {
 //If we've selected an object, we can manipulate it with some key presses
+	float angularMovement = 200;
+	float linearMovement = 10;
+
 	if (inSelectionMode && selectionObject) {
 		
 		//------------TORQUE-------------
 
 		if (Window::GetKeyboard()->KeyDown(KeyCodes::LEFT)) {
-			selectionObject->GetPhysicsObject()->AddTorque(Vector3(-10, 0, 0));
+			selectionObject->GetPhysicsObject()->AddTorque(Vector3(-angularMovement, 0, 0));
 		}
 
 		if (Window::GetKeyboard()->KeyDown(KeyCodes::RIGHT)) {
-			selectionObject->GetPhysicsObject()->AddTorque(Vector3(10, 0, 0));
+			selectionObject->GetPhysicsObject()->AddTorque(Vector3(angularMovement, 0, 0));
 		}
 
 		if (Window::GetKeyboard()->KeyDown(KeyCodes::NUM7)) {
-			selectionObject->GetPhysicsObject()->AddTorque(Vector3(0, 10, 0));
+			selectionObject->GetPhysicsObject()->AddTorque(Vector3(0, angularMovement, 0));
 		}
 
 		if (Window::GetKeyboard()->KeyDown(KeyCodes::NUM8)) {
-			selectionObject->GetPhysicsObject()->AddTorque(Vector3(0, -10, 0));
+			selectionObject->GetPhysicsObject()->AddTorque(Vector3(0, -angularMovement, 0));
 		}
 
-		if (Window::GetKeyboard()->KeyDown(KeyCodes::RIGHT)) {
-			selectionObject->GetPhysicsObject()->AddTorque(Vector3(10, 0, 0));
+		if (Window::GetKeyboard()->KeyDown(KeyCodes::NUM5)) {
+			selectionObject->GetPhysicsObject()->AddTorque(Vector3(0, 0, angularMovement));
+		}
+
+		if (Window::GetKeyboard()->KeyDown(KeyCodes::NUM6)) {
+			selectionObject->GetPhysicsObject()->AddTorque(Vector3(0, 0, -angularMovement));
 		}
 
 		//----------FORCE-----------
 
 		if (Window::GetKeyboard()->KeyDown(KeyCodes::S)) {
-			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, 0, -10));
+			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, 0, -linearMovement));
 		}
 
 		if (Window::GetKeyboard()->KeyDown(KeyCodes::W)) {
-			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, 0, 10));
+			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, 0, linearMovement));
 		}
 
 		if (Window::GetKeyboard()->KeyDown(KeyCodes::SHIFT)) {
-			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, -10, 0));
+			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, -linearMovement, 0));
 		}
 
 		if (Window::GetKeyboard()->KeyDown(KeyCodes::SPACE)) {
-			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, 10, 0));
+			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, linearMovement, 0));
 		}
 
 		if (Window::GetKeyboard()->KeyDown(KeyCodes::A)) {
-			selectionObject->GetPhysicsObject()->AddForce(Vector3(10, 0, 0));
+			selectionObject->GetPhysicsObject()->AddForce(Vector3(linearMovement, 0, 0));
 		}
 
 		if (Window::GetKeyboard()->KeyDown(KeyCodes::D)) {
-			selectionObject->GetPhysicsObject()->AddForce(Vector3(-10, 0, 0));
+			selectionObject->GetPhysicsObject()->AddForce(Vector3(-linearMovement, 0, 0));
 		}
 	}
 }
