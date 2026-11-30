@@ -390,6 +390,7 @@ GameObject* TutorialGame::AddCubeToWorld(const Vector3& position, Vector3 dimens
 GameObject* TutorialGame::AddPlayerToWorld(const Vector3& position) {
 	float meshSize = 2.5f;
 	float inverseMass = 0.5f;
+	Vector3 meshOffset = { 0, -2.5, 0 };
 
 	GameObject* character = new GameObject("Player");
 
@@ -401,6 +402,7 @@ GameObject* TutorialGame::AddPlayerToWorld(const Vector3& position) {
 		.SetPosition(position);
 
 	character->SetRenderObject(new GLTFRenderObject(character->GetTransform(), playerChar));
+	character->GetRenderObject()->SetDrawOffset(meshOffset);
 
 	character->SetPhysicsObject(new PhysicsObject(character->GetTransform(), character->GetBoundingVolume()));
 
@@ -410,6 +412,8 @@ GameObject* TutorialGame::AddPlayerToWorld(const Vector3& position) {
 	character->GetPhysicsObject()->InitSphereInertia();
 
 	world.AddGameObject(character);
+
+	AddCubeToWorld(position, Vector3(0.3f, 0.9f, 0.3f) * meshSize, inverseMass);
 
 	return character;
 }
