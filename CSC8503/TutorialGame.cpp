@@ -432,6 +432,7 @@ GameObject* TutorialGame::AddPlayerToWorld(const Vector3& position) {
 	character->GetRenderObject()->SetAnimation(*playerChar.animations[0]);
 
 	character->GetPhysicsObject()->SetInverseMass(inverseMass);
+	character->GetPhysicsObject()->SetElasticity(0.99f);
 	character->GetPhysicsObject()->InitCubeInertia();
 
 	world.AddGameObject(character);
