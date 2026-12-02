@@ -161,6 +161,8 @@ void TutorialGame::UpdateGame(float dt) {
 
 	SelectObject();
 	MoveSelectedObject();
+
+	world.DebugDrawConstraints(dt);
 }
 /*
 This is called after the game + physics have ran, but BEFORE rendering occurs
@@ -621,7 +623,7 @@ void TutorialGame::BridgeConstraintTest() {
 	float invCubeMass = 5; //only for middle blocks, start and end are fixed
 	int numMiddleBlocks = 10;
 	float constraintDistance = 30;
-	float cubeDistance = 20; //actual starting distance between blocks
+	float cubeDistance = 30; //actual starting distance between blocks
 	Vector3 startPos = Vector3(0, 40, 0);
 	Vector3 bridgeDir = Vector3(1, 0, 0);
 
