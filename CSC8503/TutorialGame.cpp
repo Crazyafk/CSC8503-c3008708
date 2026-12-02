@@ -329,7 +329,7 @@ void TutorialGame::InitWorld() {
 	physics.Clear();
 
 	//InitMixedGridWorld(10, 10, 3.5f, 3.5f);
-
+	BridgeConstraintTest();
 	InitGameExamples();	
 	InitDefaultFloor();	
 }
@@ -613,6 +613,35 @@ void TutorialGame::ObjectTest() {
 	}
 	//AddSphereToWorld(position, sphereRadius);
 	AddCubeToWorld(position, cubeDims);
+}
+
+void TutorialGame::BridgeConstraintTest() {
+	//------TEST PARAMETERS------
+	Vector3 cubeSize = Vector3(4, 4, 4);
+	float invCubeMass = 5; //only for middle blocks, start and end are fixed
+	int numMiddleBlocks = 10;
+	float constraintDistance = 30;
+	float cubeDistance = 20; //actual starting distance between blocks
+	Vector3 startPos = Vector3(0, 40, 0);
+	Vector3 bridgeDir = Vector3(1, 0, 0);
+
+	//-------TEST SETUP STARTS---
+	int numBlocks = numMiddleBlocks + 2;
+	Vector3 cubeDistanceV = Vector::Normalise(bridgeDir) * cubeDistance;
+
+	GameObject* start = AddCubeToWorld(startPos, cubeSize, 0);
+	GameObject* end = AddCubeToWorld(startPos + cubeDistanceV * (float)(numBlocks - 1), cubeSize, 0);
+	GameObject* previous = start;
+
+	for (int i = 0; i < numMiddleBlocks; ++i) {
+		GameObject* block = AddCubeToWorld(startPos + cubeDistanceV * (float)(i + 1),
+			cubeSize, invCubeMass);
+		PositionConstraint* constraint = new PositionConstraint(previous, block, constraintDistance);
+		world.AddConstraint(constraint);
+		previous = block;
+	}
+	PositionConstraint* constraint = new PositionConstraint(previous, end, constraintDistance);
+	world.AddConstraint(constraint);
 }
 
 void TutorialGame::InitCubeGridWorld(int numRows, int numCols, float rowSpacing, float colSpacing, const Vector3& cubeDims) {
