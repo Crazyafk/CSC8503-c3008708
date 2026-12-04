@@ -331,7 +331,7 @@ void TutorialGame::InitWorld() {
 	physics.Clear();
 
 	//InitMixedGridWorld(10, 10, 3.5f, 3.5f);
-	BridgeConstraintTest();
+	//BridgeConstraintTest();
 	InitGameExamples();	
 	InitDefaultFloor();	
 }
