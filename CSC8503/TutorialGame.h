@@ -56,6 +56,9 @@ namespace NCL {
 			GameObject* AddEnemyToWorld(const Vector3& position);
 			GameObject* AddEnemyVehicleToWorld(const Vector3& position);
 
+			StateGameObject* AddStateObjectToWorld(const Vector3& position, Vector3 dimensions, float inverseMass);
+			StateGameObject* testStateObject = nullptr;
+
 			GameWorld&					world;
 			GameTechRendererInterface&	renderer;
 			PhysicsSystem&				physics;

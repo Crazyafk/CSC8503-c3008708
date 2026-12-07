@@ -99,6 +99,7 @@ TutorialGame::~TutorialGame()	{
 	delete sphereMesh;
 
 	delete enemyMesh;
+	delete testStateObject;
 }
 
 void TutorialGame::UpdateGame(float dt) {
@@ -153,6 +154,10 @@ void TutorialGame::UpdateGame(float dt) {
 
 			objClosest->GetRenderObject()->SetColour(Vector4(1, 0, 1, 1));
 		}
+	}
+
+	if (testStateObject) {
+		testStateObject->Update(dt);
 	}
 
 	Debug::DrawLine(Vector3(), Vector3(100, 0, 0), Vector4(1, 0, 0, 1));
@@ -334,6 +339,7 @@ void TutorialGame::InitWorld() {
 	BridgeConstraintTest();
 	InitGameExamples();	
 	InitDefaultFloor();	
+	testStateObject = AddStateObjectToWorld(Vector3(100, 0, 10), Vector3(2, 2, 2), 5);
 }
 
 /*
@@ -568,6 +574,27 @@ void TutorialGame::InitMixedGridWorld(int numRows, int numCols, float rowSpacing
 			}
 		}
 	}
+}
+
+StateGameObject* TutorialGame::AddStateObjectToWorld(const Vector3& position, Vector3 dimensions, float inverseMass) {
+	StateGameObject* cube = new StateGameObject();
+
+	AABBVolume* volume = new AABBVolume(dimensions);
+	cube->SetBoundingVolume(volume);
+
+	cube->GetTransform()
+		.SetPosition(position)
+		.SetScale(dimensions * 2.0f);
+
+	cube->SetRenderObject(new RenderObject(cube->GetTransform(), cubeMesh, checkerMaterial));
+	cube->SetPhysicsObject(new PhysicsObject(cube->GetTransform(), cube->GetBoundingVolume()));
+
+	cube->GetPhysicsObject()->SetInverseMass(inverseMass);
+	cube->GetPhysicsObject()->InitCubeInertia();
+
+	world.AddGameObject(cube);
+
+	return cube;
 }
 
 void TutorialGame::ObjectTest() {
