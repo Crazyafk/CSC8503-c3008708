@@ -38,7 +38,25 @@ void DisplayPathfinding() {
 }
 
 void TestStateMachine() {
-
+	StateMachine* testMachine = new StateMachine();
+	int data = 0;
+	int stateA = testMachine->AddState([&](float dt, bool newState)->void {
+		std::cout << "I'm in state A!\n";
+		data++;
+	});
+	int stateB = testMachine->AddState([&](float dt, bool newState)->void {
+		std::cout << "I'm in state B!\n";
+		data--;
+	});
+	testMachine->AddTransition(stateA, stateB, [&]()->bool {
+		return data > 10;
+	});
+	testMachine->AddTransition(stateB, stateA, [&]()->bool {
+		return data < 0;
+	});
+	for (int i = 0; i < 100; ++i) {
+		testMachine->Update(0.01);
+	}
 }
 
 /*
@@ -54,7 +72,7 @@ hide or show the
 
 */
 int main() {
-	TestStateMachine();
+	//TestStateMachine();
 	TestPathfinding();
 
 	NCL::WindowInitialisation windotInit{
