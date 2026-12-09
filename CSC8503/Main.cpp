@@ -2,6 +2,8 @@
 
 #include "Debug.h"
 
+#include "GameComponents.h"
+
 #include "./AI/StateMachines/StateMachine.h"
 
 #include "./AI/Navigation/NavigationGrid.h"
@@ -78,6 +80,56 @@ void TestStateMachine() {
 	}
 }
 
+int PresentMenu() {
+	int opt;
+	std::cout << "Menu\n----\n"
+		"0:\tQuit\n"
+		"1:\tPlay (Singleplayer)\n"
+		"2:\tPlay (Multiplayer: Cesium Man / Host)\n"
+		"3:\tPlay (Multiplayer: Enemy / Client)\n"
+		"4:\tTutorial Scene\n"
+		"5:\tState Machine Test\n"
+		"> ";
+	std::cin >> opt;
+	return opt;
+}
+
+bool GameCommonInit(GameComponents& components) {
+	NCL::WindowInitialisation windotInit{
+		.width = 1280,
+		.height = 720,
+		.windowTitle = "CSC8503 Game technology!",
+	};
+
+	components.window = Window::CreateGameWindow(windotInit);
+
+	if (!components.window->HasInitialised()) {
+		return false;
+	}
+
+	components.window->ShowOSPointer(false);
+	components.window->LockMouseToWindow(true);
+
+	GameWorld world = GameWorld();
+	PhysicsSystem physics = PhysicsSystem(world);
+	components.world = &world;
+	components.physics = &physics;
+
+#ifdef USE_VULKAN
+	GameTechVulkanRenderer renderer = GameTechVulkanRenderer(world);
+#endif
+#ifdef USE_OPENGL
+	GameTechOpenGLRenderer renderer = GameTechOpenGLRenderer(world);
+#endif
+	components.renderer = &renderer;
+
+	Debug::CreateDebugFont("PressStart2P.fnt", *components.renderer->LoadTexture("PressStart2P.png"));
+
+	components.controller = new NCL::KeyboardMouseController(*Window::GetKeyboard(), *Window::GetMouse());
+
+	return true;
+}
+
 /*
 
 The main function should look pretty familar to you!
@@ -91,78 +143,49 @@ hide or show the
 
 */
 int main() {
-	//TestStateMachine();
-	TestPathfinding();
+	int opt = PresentMenu();
 
-	NCL::WindowInitialisation windotInit{
-		.width = 1280,
-		.height = 720,
-		.windowTitle = "CSC8503 Game technology!",
-	};
+	GameComponents components{};
+	GameCommonInit(components);
 
-	Window*w = Window::CreateGameWindow(windotInit);
+	components.controller->MapAxis(0, "Sidestep");
+	components.controller->MapAxis(1, "UpDown");
+	components.controller->MapAxis(2, "Forward");
 
-	if (!w->HasInitialised()) {
-		return -1;
-	}	
+	components.controller->MapAxis(3, "XLook");
+	components.controller->MapAxis(4, "YLook");
 
-	w->ShowOSPointer(false);
-	w->LockMouseToWindow(true);
+	std::unique_ptr<TutorialGame> game = std::make_unique<TutorialGame>(components);
 
-	std::unique_ptr<GameWorld>		world = std::make_unique<GameWorld>();
-	std::unique_ptr<PhysicsSystem>	physics = std::make_unique<PhysicsSystem>(*world);
+	components.window->GetTimer().GetTimeDeltaSeconds(); //Clear the timer so we don't get a larget first dt!
 
-#ifdef USE_VULKAN
-	std::unique_ptr<GameTechRendererInterface> renderer = std::make_unique<GameTechVulkanRenderer>(*world);
-#endif
-#ifdef USE_OPENGL
-	std::unique_ptr<GameTechRendererInterface> renderer = std::make_unique<GameTechOpenGLRenderer>(*world);
-#endif
+	//DisplayPathfinding();
 
-	Debug::CreateDebugFont("PressStart2P.fnt", *renderer->LoadTexture("PressStart2P.png"));
-
-	Controller* c = new KeyboardMouseController(*Window::GetKeyboard(), *Window::GetMouse());
-
-	c->MapAxis(0, "Sidestep");
-	c->MapAxis(1, "UpDown");
-	c->MapAxis(2, "Forward");
-
-	c->MapAxis(3, "XLook");
-	c->MapAxis(4, "YLook");
-
-#define GAME TutorialGame
-
-	std::unique_ptr<GAME> game = std::make_unique<GAME>(*world, *renderer, *physics, *c);
-
-	w->GetTimer().GetTimeDeltaSeconds(); //Clear the timer so we don't get a larget first dt!
-
-	DisplayPathfinding();
-
-	while (w->UpdateWindow() && !Window::GetKeyboard()->KeyDown(KeyCodes::ESCAPE)) {
-		float dt = w->GetTimer().GetTimeDeltaSeconds();
+	while (components.window->UpdateWindow() && !Window::GetKeyboard()->KeyDown(KeyCodes::ESCAPE)) {
+		float dt = components.window->GetTimer().GetTimeDeltaSeconds();
 		if (dt > 0.1f) {
 			std::cout << "Skipping large time delta" << std::endl;
 			continue; //must have hit a breakpoint or something to have a 1 second frame time!
 		}
 		if (Window::GetKeyboard()->KeyPressed(KeyCodes::PRIOR)) {
-			w->ShowConsole(true);
+			components.window->ShowConsole(true);
 		}
 		if (Window::GetKeyboard()->KeyPressed(KeyCodes::NEXT)) {
-			w->ShowConsole(false);
+			components.window->ShowConsole(false);
 		}
 
 		if (Window::GetKeyboard()->KeyPressed(KeyCodes::T)) {
-			w->SetWindowPosition(0, 0);
+			components.window->SetWindowPosition(0, 0);
 		}
 
-		w->SetTitle("Gametech frame time:" + std::to_string(1000.0f * dt));
+		components.window->SetTitle("Gametech frame time:" + std::to_string(1000.0f * dt));
 
 		game->UpdateGame(dt);
-		world->UpdateWorld(dt);
-		physics->Update(dt);
+		components.world->UpdateWorld(dt);
+		components.physics->Update(dt);
 		game->PostPhysicsUpdate();
 
-		renderer->RenderFrame(dt);
+		components.renderer->RenderFrame(dt);
 
 		Debug::UpdateRenderables(dt);
 	}

@@ -1,4 +1,6 @@
 #pragma once
+#include "GameComponents.h"
+
 #include "./Physics/PhysicsSystem.h"
 #include "RenderObject.h"
 #include "StateGameObject.h"
@@ -13,6 +15,7 @@ namespace NCL {
 		class TutorialGame		{
 		public:
 			TutorialGame(GameWorld& gameWorld, GameTechRendererInterface& renderer, PhysicsSystem& physics, Controller& gameController);
+			TutorialGame(GameComponents& c) : TutorialGame(*(c.world), *(c.renderer), *(c.physics), *c.controller) {}
 			~TutorialGame();
 
 			virtual void UpdateGame(float dt);
