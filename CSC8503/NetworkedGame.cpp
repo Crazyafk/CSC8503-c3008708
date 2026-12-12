@@ -20,8 +20,8 @@ struct MessagePacket : public GamePacket {
 	}
 };
 
-NetworkedGame::NetworkedGame(GameWorld& gameWorld, GameTechRendererInterface& renderer, PhysicsSystem& physics, Controller& gameController)
-	: TutorialGame(gameWorld, renderer, physics, gameController)	{
+NetworkedGame::NetworkedGame(GameComponents& c)
+	: TutorialGame(c)	{
 
 	timeToNextPacket  = 0.0f;
 	packetsToSnapshot = 0;

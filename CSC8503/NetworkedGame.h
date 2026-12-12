@@ -10,7 +10,7 @@ namespace NCL {
 
 		class NetworkedGame : public TutorialGame, public NetworkSystem {
 		public:
-			NetworkedGame(GameWorld& gameWorld, GameTechRendererInterface& renderer, PhysicsSystem& physics, Controller& gameController);
+			NetworkedGame(GameComponents& c);
 			~NetworkedGame();
 
 			//void StartAsServer();

@@ -179,8 +179,9 @@ int main() {
 
 	GameComponents components{};
 	if (!GameCommonInit(components)) return -1;
+	std::unique_ptr<GameInterface> game;
 
-	std::unique_ptr<TutorialGame> game = std::make_unique<TutorialGame>(components);
+	game = std::make_unique<TutorialGame>(components);
 
 	components.window->GetTimer().GetTimeDeltaSeconds(); //Clear the timer so we don't get a larget first dt!
 

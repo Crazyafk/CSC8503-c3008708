@@ -3,6 +3,7 @@
 #include <memory>
 
 #include "Window.h"
+#include "GameTechRendererInterface.h"
 
 #include "KeyboardMouseController.h"
 

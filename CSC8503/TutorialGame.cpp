@@ -13,11 +13,8 @@
 using namespace NCL;
 using namespace CSC8503;
 
-TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRenderer, PhysicsSystem& inPhysics, Controller& gameController)
-	: world(inWorld), 
-	  renderer(inRenderer),
-	  physics(inPhysics),
-	  controller(gameController)
+TutorialGame::TutorialGame(GameComponents& c)
+	: GameInterface(c)
 {
 	forceMagnitude	= 1000.0f;
 	useGravity		= false;

@@ -1,5 +1,6 @@
 #pragma once
 #include "GameComponents.h"
+#include "GameInterface.h"
 
 #include "./Physics/PhysicsSystem.h"
 #include "RenderObject.h"
@@ -12,15 +13,13 @@
 
 namespace NCL {
 	namespace CSC8503 {
-		class TutorialGame		{
+		class TutorialGame : public GameInterface		{
 		public:
-			TutorialGame(GameWorld& gameWorld, GameTechRendererInterface& renderer, PhysicsSystem& physics, Controller& gameController);
-			TutorialGame(GameComponents& c) : TutorialGame(*(c.world), *(c.renderer), *(c.physics), *c.controller) {}
+			TutorialGame(GameComponents& c);
 			~TutorialGame();
 
-			virtual void UpdateGame(float dt);
-
-			virtual void PostPhysicsUpdate();
+			void UpdateGame(float dt) override;
+			void PostPhysicsUpdate() override;
 
 		protected:
 			void InitCamera();
@@ -62,11 +61,6 @@ namespace NCL {
 			StateGameObject* AddStateObjectToWorld(const Vector3& position, Vector3 dimensions, float inverseMass);
 			StateGameObject* testStateObject = nullptr;
 
-			GameWorld&					world;
-			GameTechRendererInterface&	renderer;
-			PhysicsSystem&				physics;
-			Controller&					controller;
-
 			bool useGravity;
 			bool inSelectionMode;
 
@@ -88,8 +82,6 @@ namespace NCL {
 
 			Rendering::Mesh* enemyMesh		= nullptr;
 			Rendering::GLTFScene enemyVehicle;
-
-
 
 			GameTechMaterial checkerMaterial;
 			GameTechMaterial glassMaterial;
