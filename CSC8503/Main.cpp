@@ -130,6 +130,14 @@ bool GameCommonInit(GameComponents& components) {
 	return true;
 }
 
+void DestroyComponents(GameComponents& components) {
+	delete components.controller;
+	delete components.physics;
+	delete components.world;
+	Window::DestroyGameWindow();
+	delete components.renderer;
+}
+
 /*
 
 The main function should look pretty familar to you!
@@ -189,9 +197,5 @@ int main() {
 
 		Debug::UpdateRenderables(dt);
 	}
-	delete components.controller;
-	delete components.physics;
-	delete components.world;
-	Window::DestroyGameWindow();
-	delete components.renderer;
+	DestroyComponents(components);
 }
