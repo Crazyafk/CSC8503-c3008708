@@ -3,12 +3,14 @@
 #include "Debug.h"
 
 #include "GameComponents.h"
+#include "PresentGameMode.h"
 
 #include "./AI/StateMachines/StateMachine.h"
 
 #include "./AI/Navigation/NavigationGrid.h"
 #include "./AI/Navigation/NavigationMesh.h"
 
+#include "PresentGame.h"
 #include "TutorialGame.h"
 #include "NetworkedGame.h"
 
@@ -32,6 +34,11 @@
 
 using namespace NCL;
 using namespace CSC8503;
+
+//should these be needed? no!
+//will it compile without them? also no!
+typedef NCL::CSC8053::PresentGameMode PresentGameMode;
+typedef NCL::CSC8053::PresentGame PresentGame;
 
 vector<Vector3> testNodes;
 void TestPathfinding() {
@@ -162,7 +169,7 @@ int main() {
 	int opt = PresentMenu();
 	switch (opt) {
 	case 0:
-		std::cout << "Exiting!";
+		std::cout << "Exiting!\n";
 		return 0;
 	case 1:
 	case 2:
@@ -173,7 +180,7 @@ int main() {
 		TestStateMachine();
 		return 0;
 	default:
-		std::cout << "Unknown option! Exiting!";
+		std::cout << "Unknown option! Exiting!\n";
 		return -1;
 	}
 
@@ -181,12 +188,26 @@ int main() {
 	if (!GameCommonInit(components)) return -1;
 	std::unique_ptr<GameInterface> game;
 
-	game = std::make_unique<TutorialGame>(components);
+	switch (opt) {
+	case 1:
+		game = std::make_unique<PresentGame>(components, PresentGameMode::Singleplayer);
+		break;
+	case 2:
+		game = std::make_unique<PresentGame>(components, PresentGameMode::Host);
+		break;
+	case 3:
+		game = std::make_unique<PresentGame>(components, PresentGameMode::Client);
+		break;
+	case 4:
+		game = std::make_unique<TutorialGame>(components);
+		TestPathfinding();
+		DisplayPathfinding();
+		break;
+	}
 
 	components.window->GetTimer().GetTimeDeltaSeconds(); //Clear the timer so we don't get a larget first dt!
 
-	//DisplayPathfinding();
-
+	//---- FINALLY: THE ACTUAL GAME LOOP!!!! -------------------------
 	while (components.window->UpdateWindow() && !Window::GetKeyboard()->KeyDown(KeyCodes::ESCAPE)) {
 		float dt = components.window->GetTimer().GetTimeDeltaSeconds();
 		if (dt > 0.1f) {
@@ -204,7 +225,7 @@ int main() {
 			components.window->SetWindowPosition(0, 0);
 		}
 
-		components.window->SetTitle("Gametech frame time:" + std::to_string(1000.0f * dt));
+		components.window->SetTitle(game->GetWindowTitle(dt));
 
 		game->UpdateGame(dt);
 		components.world->UpdateWorld(dt);

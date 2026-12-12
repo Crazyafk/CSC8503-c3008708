@@ -18,6 +18,10 @@ namespace NCL {
 			TutorialGame(GameComponents& c);
 			~TutorialGame();
 
+			std::string GetWindowTitle(float dt) override {
+				return "TUTORIAL SCENE (dt: " + std::to_string(1000.0f * dt) + "ms)";
+			}
+
 			void UpdateGame(float dt) override;
 			void PostPhysicsUpdate() override;
 

@@ -13,6 +13,8 @@ namespace NCL::CSC8503 {
 
 		~GameInterface() = default;
 
+		virtual std::string GetWindowTitle(float dt) { return ""; };
+
 		virtual void UpdateGame(float dt) {};
 		virtual void PostPhysicsUpdate() {};
 	protected:

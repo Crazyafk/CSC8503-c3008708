@@ -5,6 +5,10 @@ set(PROJECT_NAME CSC8503)
 ################################################################################
 set(Header_Files
     "GameTechRendererInterface.h"
+    "GameComponents.h"
+    "GameInterface.h"
+    "PresentGameMode.h"
+    "PresentGame.h"
     "NetworkedGame.h"
     "NetworkPlayer.h"
     "StateGameObject.h"
@@ -14,11 +18,12 @@ source_group("Header Files" FILES ${Header_Files})
 
 set(Source_Files
     "GameTechRendererInterface.cpp"
-    "Main.cpp"
+    "PresentGame.cpp"
     "NetworkedGame.cpp"
     "NetworkPlayer.cpp"
     "StateGameObject.cpp"
     "TutorialGame.cpp"
+    "Main.cpp"
 )
 
 if(USE_VULKAN)
