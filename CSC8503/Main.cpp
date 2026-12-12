@@ -110,18 +110,18 @@ bool GameCommonInit(GameComponents& components) {
 	components.window->ShowOSPointer(false);
 	components.window->LockMouseToWindow(true);
 
-	GameWorld world = GameWorld();
-	PhysicsSystem physics = PhysicsSystem(world);
-	components.world = &world;
-	components.physics = &physics;
+	GameWorld* world = new GameWorld();
+	PhysicsSystem* physics = new PhysicsSystem(*world);
+	components.world = world;
+	components.physics = physics;
 
 #ifdef USE_VULKAN
-	GameTechVulkanRenderer renderer = GameTechVulkanRenderer(world);
+	GameTechVulkanRenderer* renderer = new GameTechVulkanRenderer(*world);
 #endif
 #ifdef USE_OPENGL
-	GameTechOpenGLRenderer renderer = GameTechOpenGLRenderer(world);
+	GameTechOpenGLRenderer* renderer = new GameTechOpenGLRenderer(*world);
 #endif
-	components.renderer = &renderer;
+	components.renderer = renderer;
 
 	Debug::CreateDebugFont("PressStart2P.fnt", *components.renderer->LoadTexture("PressStart2P.png"));
 
@@ -189,5 +189,9 @@ int main() {
 
 		Debug::UpdateRenderables(dt);
 	}
+	delete components.controller;
+	delete components.physics;
+	delete components.world;
 	Window::DestroyGameWindow();
+	delete components.renderer;
 }
