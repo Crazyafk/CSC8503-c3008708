@@ -7,7 +7,6 @@
 #include "StateGameObject.h"
 
 #include "MeshAnimation.h"
-#include "../GLTFLoader/GLTFLoader.h"
 
 #include "GameTechRendererInterface.h"
 
@@ -52,47 +51,14 @@ namespace NCL {
 			void DebugObjectMovement();
 			void LockedObjectMovement();
 
-			GameObject* AddFloorToWorld(const Vector3& position);
-			GameObject* AddSphereToWorld(const Vector3& position, float radius, float inverseMass = 10.0f);
-			GameObject* AddCubeToWorld(const Vector3& position, Vector3 dimensions, float inverseMass = 10.0f);
-
-			GameObject* AddPlayerToWorld(const Vector3& position);
-			GameObject* AddPlayerVehicleToWorld(const Vector3& position);
-			
-			GameObject* AddEnemyToWorld(const Vector3& position);
-			GameObject* AddEnemyVehicleToWorld(const Vector3& position);
-
 			StateGameObject* AddStateObjectToWorld(const Vector3& position, Vector3 dimensions, float inverseMass);
 			StateGameObject* testStateObject = nullptr;
 
-			bool useGravity;
 			bool inSelectionMode;
 
 			float		forceMagnitude;
 
 			GameObject* selectionObject = nullptr;
-
-			Rendering::Mesh* capsuleMesh	= nullptr;
-			Rendering::Mesh* cubeMesh		= nullptr;
-			Rendering::Mesh* sphereMesh		= nullptr;
-
-			Rendering::Texture* defaultTex	= nullptr;
-			Rendering::Texture* checkerTex	= nullptr;
-			Rendering::Texture* glassTex	= nullptr;
-
-			//Coursework Meshes
-			Rendering::GLTFScene playerChar;
-			Rendering::GLTFScene playerVehicle;
-
-			Rendering::Mesh* enemyMesh		= nullptr;
-			Rendering::GLTFScene enemyVehicle;
-
-			GameTechMaterial checkerMaterial;
-			GameTechMaterial glassMaterial;
-			GameTechMaterial notexMaterial;
-			GameTechMaterial enemyMaterial;
-
-			MeshAnimation* enemyAnim = nullptr;
 
 			//Coursework Additional functionality	
 			GameObject* lockedObject	= nullptr;

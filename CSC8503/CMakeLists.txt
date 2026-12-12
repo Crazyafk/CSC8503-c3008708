@@ -18,6 +18,7 @@ source_group("Header Files" FILES ${Header_Files})
 
 set(Source_Files
     "GameTechRendererInterface.cpp"
+    "GameInterface.cpp"
     "PresentGame.cpp"
     "NetworkedGame.cpp"
     "NetworkPlayer.cpp"
