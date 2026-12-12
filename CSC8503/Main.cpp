@@ -104,6 +104,7 @@ bool GameCommonInit(GameComponents& components) {
 	components.window = Window::CreateGameWindow(windotInit);
 
 	if (!components.window->HasInitialised()) {
+		std::cout << "Window failed to initialise!";
 		return false;
 	}
 
@@ -126,6 +127,13 @@ bool GameCommonInit(GameComponents& components) {
 	Debug::CreateDebugFont("PressStart2P.fnt", *components.renderer->LoadTexture("PressStart2P.png"));
 
 	components.controller = new NCL::KeyboardMouseController(*Window::GetKeyboard(), *Window::GetMouse());
+
+	components.controller->MapAxis(0, "Sidestep");
+	components.controller->MapAxis(1, "UpDown");
+	components.controller->MapAxis(2, "Forward");
+
+	components.controller->MapAxis(3, "XLook");
+	components.controller->MapAxis(4, "YLook");
 
 	return true;
 }
@@ -152,16 +160,25 @@ hide or show the
 */
 int main() {
 	int opt = PresentMenu();
+	switch (opt) {
+	case 0:
+		std::cout << "Exiting!";
+		return 0;
+	case 1:
+	case 2:
+	case 3:
+	case 4:
+		break;
+	case 5:
+		TestStateMachine();
+		return 0;
+	default:
+		std::cout << "Unknown option! Exiting!";
+		return -1;
+	}
 
 	GameComponents components{};
-	GameCommonInit(components);
-
-	components.controller->MapAxis(0, "Sidestep");
-	components.controller->MapAxis(1, "UpDown");
-	components.controller->MapAxis(2, "Forward");
-
-	components.controller->MapAxis(3, "XLook");
-	components.controller->MapAxis(4, "YLook");
+	if (!GameCommonInit(components)) return -1;
 
 	std::unique_ptr<TutorialGame> game = std::make_unique<TutorialGame>(components);
 
