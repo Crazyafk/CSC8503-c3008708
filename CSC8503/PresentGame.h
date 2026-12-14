@@ -25,7 +25,18 @@ namespace NCL::CSC8053 {
 		void PostPhysicsUpdate() override;
 
 	protected:
+		void InitWorld();
+		
+		void SetCameraBehindPlayer();
+
+		const Vector3 cameraPlayerOffset = { 0, 5, -10 };
+
 		PresentGameMode mode;
 		std::string mode_str = "";
+
+		GameObject* player;
+		GameObject* playerVehicle;
+		GameObject* enemy;
+		GameObject* enemyVehicle;
 	};
 }

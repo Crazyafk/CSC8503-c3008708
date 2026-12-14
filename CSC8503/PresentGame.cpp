@@ -19,6 +19,13 @@ PresentGame::PresentGame(GameComponents& c, PresentGameMode _mode)
 		std::cout << "Game mode (Client) unimplemented!!\n";
 		break;
 	}
+	InitWorld();
+
+	world.GetMainCamera().SetNearPlane(0.1f);
+	world.GetMainCamera().SetFarPlane(500.0f);
+
+	world.SetSunPosition({ -200.0f, 60.0f, -200.0f });
+	world.SetSunColour({ 0.8f, 0.8f, 0.5f });
 }
 
 PresentGame::~PresentGame() {
@@ -26,9 +33,29 @@ PresentGame::~PresentGame() {
 }
 
 void PresentGame::UpdateGame(float dt) {
-
+	SetCameraBehindPlayer();
 }
 
 void PresentGame::PostPhysicsUpdate() {
 
+}
+
+void PresentGame::InitWorld() {
+	world.ClearAndErase();
+	physics.Clear();
+
+	AddFloorToWorld(Vector3(0, -20, 0));
+	player = AddPlayerToWorld(Vector3(0, 5, 0));
+	playerVehicle = AddPlayerVehicleToWorld(Vector3(15, 5, 0));
+	enemy = AddEnemyToWorld(Vector3(30, 5, 0));
+	enemyVehicle = AddEnemyVehicleToWorld(Vector3(45, 5, 0));
+}
+
+void PresentGame::SetCameraBehindPlayer() {
+	Vector3 playerPos = player->GetTransform().GetPosition();
+	Quaternion playerRot = player->GetTransform().GetOrientation();
+	Vector3 rotatedOffset = Quaternion::RotateVector(cameraPlayerOffset, playerRot);
+
+	world.GetMainCamera().SetPosition(playerPos + rotatedOffset);
+	world.GetMainCamera().LookTowards(playerPos);
 }
