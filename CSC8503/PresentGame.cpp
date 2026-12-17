@@ -26,6 +26,11 @@ PresentGame::PresentGame(GameComponents& c, PresentGameMode _mode)
 
 	world.SetSunPosition({ -200.0f, 60.0f, -200.0f });
 	world.SetSunColour({ 0.8f, 0.8f, 0.5f });
+
+	InitCamera();
+
+	Window::GetWindow()->ShowOSPointer(false);
+	Window::GetWindow()->LockMouseToWindow(true);
 }
 
 PresentGame::~PresentGame() {
@@ -33,7 +38,9 @@ PresentGame::~PresentGame() {
 }
 
 void PresentGame::UpdateGame(float dt) {
-	SetCameraBehindPlayer();
+	world.GetMainCamera().UpdateCamera(dt);
+	Vector3 playerPos = player->GetTransform().GetPosition();
+	world.GetMainCamera().PositionToLookTowards(playerPos, camOffsetDist);
 }
 
 void PresentGame::PostPhysicsUpdate() {
@@ -51,11 +58,14 @@ void PresentGame::InitWorld() {
 	enemyVehicle = AddEnemyVehicleToWorld(Vector3(45, 5, 0));
 }
 
-void PresentGame::SetCameraBehindPlayer() {
+void PresentGame::InitCamera() {
 	Vector3 playerPos = player->GetTransform().GetPosition();
 	Quaternion playerRot = player->GetTransform().GetOrientation();
-	Vector3 rotatedOffset = Quaternion::RotateVector(cameraPlayerOffset, playerRot);
+	Vector3 rotatedOffset = Quaternion::RotateVector(initialCamOffset, playerRot);
+	camOffsetDist = Vector::Length(initialCamOffset);
 
 	world.GetMainCamera().SetPosition(playerPos + rotatedOffset);
 	world.GetMainCamera().LookTowards(playerPos);
+
+	world.GetMainCamera().SetController(controller, false, true, true);
 }
