@@ -28,10 +28,6 @@ namespace NCL::CSC8053 {
 
 	protected:
 		void InitWorld();
-		void InitCamera();
-
-		const Vector3 initialCamOffset = { 0, 5, -10 };
-		float camOffsetDist;
 
 		PresentGameMode mode;
 		std::string mode_str = "";
