@@ -34,6 +34,8 @@ PresentGame::PresentGame(GameComponents& c, PresentGameMode _mode)
 
 	Window::GetWindow()->ShowOSPointer(false);
 	Window::GetWindow()->LockMouseToWindow(true);
+
+	UseGravity(true);
 }
 
 PresentGame::~PresentGame() {
