@@ -21,6 +21,10 @@ PresentGame::PresentGame(GameComponents& c, PresentGameMode _mode)
 	}
 	InitWorld();
 
+	playerController = std::make_unique<GameObjectController>(
+		player->GetPhysicsObject(), controller
+	);
+
 	world.GetMainCamera().SetNearPlane(0.1f);
 	world.GetMainCamera().SetFarPlane(500.0f);
 
@@ -41,6 +45,8 @@ void PresentGame::UpdateGame(float dt) {
 	world.GetMainCamera().UpdateCamera(dt);
 	Vector3 playerPos = player->GetTransform().GetPosition();
 	world.GetMainCamera().PositionToLookTowards(playerPos, camOffsetDist);
+
+	playerController->Update(dt);
 }
 
 void PresentGame::PostPhysicsUpdate() {

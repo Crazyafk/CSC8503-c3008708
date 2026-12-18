@@ -11,6 +11,8 @@
 
 #include "GameTechRendererInterface.h"
 
+#include "Behaviours/GameObjectController.h"
+
 namespace NCL::CSC8053 {
 	class PresentGame : public GameInterface {
 	public:
@@ -38,5 +40,7 @@ namespace NCL::CSC8053 {
 		GameObject* playerVehicle;
 		GameObject* enemy;
 		GameObject* enemyVehicle;
+
+		std::unique_ptr<GameObjectController> playerController;
 	};
 }

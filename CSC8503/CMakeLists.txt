@@ -7,6 +7,7 @@ set(Header_Files
     "GameTechRendererInterface.h"
     "GameComponents.h"
     "GameInterface.h"
+    "Behaviours/GameObjectController.h"
     "PresentGameMode.h"
     "PresentGame.h"
     "NetworkedGame.h"
@@ -19,6 +20,7 @@ source_group("Header Files" FILES ${Header_Files})
 set(Source_Files
     "GameTechRendererInterface.cpp"
     "GameInterface.cpp"
+    "Behaviours/GameObjectController.cpp"
     "PresentGame.cpp"
     "NetworkedGame.cpp"
     "NetworkPlayer.cpp"
