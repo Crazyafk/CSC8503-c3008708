@@ -26,13 +26,17 @@ void GameObjectController::Update(float dt) {
 	if (!physics) return;
 	if (!camera) return;
 
-	// Forward
+	Transform& t = object->GetTransform();
+
 	float frameForce = force * dt;
 	float forwardInput = controller->GetNamedAxis("Forward");
 	physics->AddForce(Vector3(0, 0, forwardInput * frameForce));
 
-	// Camera
+	float yaw = camera->GetYaw();
+	if (yaw > 180) yaw -= 180;
+	else yaw += 180;
+	t.SetOrientation(Quaternion::EulerAnglesToQuaternion(0, yaw, 0));
+
 	camera->UpdateCamera(dt);
-	Vector3 pos = object->GetTransform().GetPosition();
-	camera->PositionToLookTowards(pos, camOffsetDist);
+	camera->PositionToLookTowards(t.GetPosition(), camOffsetDist);
 }
