@@ -47,7 +47,7 @@ void PresentGame::UpdateGame(float dt) {
 }
 
 void PresentGame::PostPhysicsUpdate() {
-
+	playerController->PostPhysicsUpdate();
 }
 
 void PresentGame::InitWorld() {

@@ -13,6 +13,7 @@ namespace NCL::CSC8053 {
 		GameObjectController(GameObject* _object, PhysicsObject* _physics, Controller& _controller, Camera& _camera);
 		~GameObjectController() = default;
 		void Update(float dt);
+		void PostPhysicsUpdate();
 	protected:
 		float force = 10000.0f;
 		GameObject* object;

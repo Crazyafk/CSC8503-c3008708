@@ -39,5 +39,14 @@ void GameObjectController::Update(float dt) {
 	t.SetOrientation(Quaternion::EulerAnglesToQuaternion(0, yaw, 0));
 	physics->AddForce(Quaternion::RotateVector(relativeForce, t.GetOrientation()));
 	camera->UpdateCamera(dt);
+}
+
+void GameObjectController::PostPhysicsUpdate() {
+	if (!object) return;
+	if (!controller) return;
+	if (!physics) return;
+	if (!camera) return;
+
+	Transform& t = object->GetTransform();
 	camera->PositionToLookTowards(t.GetPosition(), camOffsetDist);
 }
