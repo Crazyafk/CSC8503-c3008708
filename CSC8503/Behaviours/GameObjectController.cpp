@@ -29,8 +29,10 @@ void GameObjectController::Update(float dt) {
 	Transform& t = object->GetTransform();
 
 	float frameForce = force * dt;
-	float forwardInput = controller->GetNamedAxis("Forward");
-	Vector3 relativeForce = Vector3(0, 0, forwardInput * frameForce);
+	Vector3 relativeForce = Vector3(
+		controller->GetNamedAxis("Sidestep") * -frameForce,
+		0, 
+		controller->GetNamedAxis("Forward") * frameForce);
 
 	float yaw = camera->GetYaw();
 	if (yaw > 180) yaw -= 180;
