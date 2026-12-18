@@ -181,7 +181,7 @@ GameObject* GameInterface::AddPlayerToWorld(const Vector3& position) {
 
 GameObject* GameInterface::AddPlayerVehicleToWorld(const Vector3& position) {
 	float meshSize = 2.0f;
-	float inverseMass = 0.5f;
+	float inverseMass = 0.05f;
 	Vector3 boundingSize = Vector3(2, 2.2, 4);
 	Vector3 meshOffset = Vector3(0, 0, 1.6); //for some reason the z offset seems to affect up/down
 	//this particular mesh needs a reversed z offset ???
@@ -241,7 +241,7 @@ GameObject* GameInterface::AddEnemyToWorld(const Vector3& position) {
 
 GameObject* GameInterface::AddEnemyVehicleToWorld(const Vector3& position) {
 	float meshSize = 0.025f;
-	float inverseMass = 0.5f;
+	float inverseMass = 0.05f;
 	Vector3 boundingSize = Vector3(2, 1.35f, 4);
 	Vector3 meshOffset = Vector3(0, 0, -0.65f); //for some reason the z offset seems to affect up/down
 
