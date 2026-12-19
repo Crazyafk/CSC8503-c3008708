@@ -54,9 +54,9 @@ void PresentGame::InitWorld() {
 	world.ClearAndErase();
 	physics.Clear();
 
-	AddFloorToWorld(Vector3(0, -20, 0));
-	player = AddPlayerToWorld(Vector3(0, 5, 0));
-	playerVehicle = AddPlayerVehicleToWorld(Vector3(15, 5, 0));
-	enemy = AddEnemyToWorld(Vector3(30, 5, 0));
-	enemyVehicle = AddEnemyVehicleToWorld(Vector3(45, 5, 0));
+	AddFloorToWorld(Vector3(0, -5, 0));
+	player = AddPlayerToWorld(Vector3(0, 0, 0));
+	playerVehicle = AddPlayerVehicleToWorld(Vector3(15, 0, 0));
+	enemy = AddEnemyToWorld(Vector3(30, 0, 0));
+	enemyVehicle = AddEnemyVehicleToWorld(Vector3(45, 0, 0));
 }
