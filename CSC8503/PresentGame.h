@@ -28,6 +28,7 @@ namespace NCL::CSC8053 {
 
 	protected:
 		void InitWorld();
+		void AddBehaviours();
 
 		PresentGameMode mode;
 		std::string mode_str = "";

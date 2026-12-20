@@ -20,11 +20,7 @@ PresentGame::PresentGame(GameComponents& c, PresentGameMode _mode)
 		break;
 	}
 	InitWorld();
-
-	playerController = std::make_unique<GameObjectController>(
-		player, player->GetPhysicsObject(), controller,
-		world.GetMainCamera()
-	);
+	AddBehaviours();
 
 	world.GetMainCamera().SetNearPlane(0.1f);
 	world.GetMainCamera().SetFarPlane(500.0f);
@@ -63,4 +59,11 @@ void PresentGame::InitWorld() {
 	present = AddSphereToWorld(Vector3(0, 0, 10), 0.8, 1);
 
 	AddHouseToWorld(Vector3(100, -3, 20));
+}
+
+void PresentGame::AddBehaviours() {
+	playerController = std::make_unique<GameObjectController>(
+		player, player->GetPhysicsObject(), controller,
+		world.GetMainCamera()
+	);
 }
