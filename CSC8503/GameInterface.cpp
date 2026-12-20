@@ -38,6 +38,11 @@ void GameInterface::InitAssets() {
 
 	renderer.LoadGLTF("LowPolyHouse02/scene.gltf", house);
 
+	//attempt to fix the windows. It still isn't good because the GLTF pipeline does not support double sided materials
+	Matrix4 rot = Matrix::Rotation(90.0f, Vector3(0, 1, 0));
+	house.sceneNodes[8].localMatrix = house.sceneNodes[8].localMatrix * rot;
+	house.sceneNodes[8].worldMatrix = house.sceneNodes[8].localMatrix;
+
 	checkerMaterial.type = MaterialType::Opaque;
 	checkerMaterial.diffuseTex = checkerTex;
 
