@@ -36,6 +36,7 @@ namespace NCL::CSC8053 {
 		GameObject* playerVehicle;
 		GameObject* enemy;
 		GameObject* enemyVehicle;
+		GameObject* present;
 
 		std::unique_ptr<GameObjectController> playerController;
 	};
