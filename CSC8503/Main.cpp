@@ -231,6 +231,7 @@ int main() {
 		components.world->UpdateWorld(dt);
 		components.physics->Update(dt);
 		game->PostPhysicsUpdate();
+		components.world->PostPhysicsUpdate();
 
 		components.renderer->RenderFrame(dt);
 

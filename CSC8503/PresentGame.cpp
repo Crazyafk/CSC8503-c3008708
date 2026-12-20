@@ -39,11 +39,11 @@ PresentGame::~PresentGame() {
 }
 
 void PresentGame::UpdateGame(float dt) {
-	playerController->Update(dt);
+
 }
 
 void PresentGame::PostPhysicsUpdate() {
-	playerController->PostPhysicsUpdate();
+
 }
 
 void PresentGame::InitWorld() {
@@ -62,8 +62,9 @@ void PresentGame::InitWorld() {
 }
 
 void PresentGame::AddBehaviours() {
-	playerController = std::make_unique<GameObjectController>(
+	player->AddBehaviour(std::static_pointer_cast<Behaviour>(
+		std::make_shared<GameObjectController>(
 		player, player->GetPhysicsObject(), controller,
 		world.GetMainCamera()
-	);
+	)));
 }

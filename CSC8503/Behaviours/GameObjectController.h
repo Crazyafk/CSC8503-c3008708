@@ -8,12 +8,12 @@
 using namespace NCL::CSC8503;
 
 namespace NCL::CSC8053 {
-	class GameObjectController {
+	class GameObjectController : public Behaviour {
 	public:
 		GameObjectController(GameObject* _object, PhysicsObject* _physics, Controller& _controller, Camera& _camera);
 		~GameObjectController() = default;
-		void Update(float dt);
-		void PostPhysicsUpdate();
+		void Update(float dt) override;
+		void PostPhysicsUpdate() override;
 	protected:
 		float force = 10000.0f;
 		GameObject* object;
