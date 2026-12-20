@@ -36,6 +36,8 @@ void GameInterface::InitAssets() {
 
 	renderer.LoadGLTF("car/sportcar.017.gltf", enemyVehicle);
 
+	renderer.LoadGLTF("LowPolyHouse02/scene.gltf", house);
+
 	checkerMaterial.type = MaterialType::Opaque;
 	checkerMaterial.diffuseTex = checkerTex;
 
@@ -255,6 +257,34 @@ GameObject* GameInterface::AddEnemyVehicleToWorld(const Vector3& position) {
 		.SetPosition(position);
 
 	character->SetRenderObject(new GLTFRenderObject(character->GetTransform(), enemyVehicle));
+	character->GetRenderObject()->SetDrawOffset(meshOffset);
+
+	character->SetPhysicsObject(new PhysicsObject(character->GetTransform(), character->GetBoundingVolume()));
+
+	character->GetPhysicsObject()->SetInverseMass(inverseMass);
+	character->GetPhysicsObject()->InitCubeInertia();
+
+	world.AddGameObject(character);
+
+	return character;
+}
+
+GameObject* GameInterface::AddHouseToWorld(const Vector3& position) {
+	float meshSize = 5.0f;
+	float inverseMass = 0;
+	Vector3 boundingSize = Vector3(28, 1, 10);
+	Vector3 meshOffset = Vector3(0, 0, 0); //for some reason the z offset seems to affect up/down
+
+	GameObject* character = new GameObject("House");
+
+	AABBVolume* volume = new AABBVolume(boundingSize);
+	character->SetBoundingVolume(volume);
+
+	character->GetTransform()
+		.SetScale(Vector3(meshSize, meshSize, meshSize))
+		.SetPosition(position);
+
+	character->SetRenderObject(new GLTFRenderObject(character->GetTransform(), house));
 	character->GetRenderObject()->SetDrawOffset(meshOffset);
 
 	character->SetPhysicsObject(new PhysicsObject(character->GetTransform(), character->GetBoundingVolume()));

@@ -59,4 +59,6 @@ void PresentGame::InitWorld() {
 	playerVehicle = AddPlayerVehicleToWorld(Vector3(15, 0, 0));
 	enemy = AddEnemyToWorld(Vector3(30, 0, 0));
 	enemyVehicle = AddEnemyVehicleToWorld(Vector3(45, 0, 0));
+
+	AddHouseToWorld(Vector3(100, -3, 20));
 }

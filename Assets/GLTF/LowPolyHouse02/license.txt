@@ -1,0 +1,11 @@
+Model Information:
+* title:	House low-poly v1.02
+* source:	https://sketchfab.com/3d-models/house-low-poly-v102-6df4d68b7fad47f98a52bf643489dc38
+* author:	Dimon Wolf (https://sketchfab.com/dimonwolf)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "House low-poly v1.02" (https://sketchfab.com/3d-models/house-low-poly-v102-6df4d68b7fad47f98a52bf643489dc38) by Dimon Wolf (https://sketchfab.com/dimonwolf) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

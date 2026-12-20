@@ -41,6 +41,9 @@ namespace NCL::CSC8503 {
 		GameObject* AddEnemyToWorld(const Vector3& position);
 		GameObject* AddEnemyVehicleToWorld(const Vector3& position);
 
+		GameObject* AddHouseToWorld(const Vector3& position);
+		GameObject* AddPresentToWorld(const Vector3& position);
+
 		//Common Attributes
 		bool useGravity = false;
 
@@ -64,6 +67,8 @@ namespace NCL::CSC8503 {
 
 		Rendering::Mesh* enemyMesh = nullptr;
 		Rendering::GLTFScene enemyVehicle;
+
+		Rendering::GLTFScene house;
 
 		GameTechMaterial checkerMaterial;
 		GameTechMaterial glassMaterial;
